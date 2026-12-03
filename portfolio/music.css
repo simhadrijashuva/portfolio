@@ -1,0 +1,18 @@
+/* Music toggle button */
+.music-btn {
+  margin-left: auto;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+}
+
+.music-btn:hover {
+  background: var(--green);
+  color: #000;
+}

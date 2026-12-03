@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>root@portfolio ~ About Me</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
+  <link rel="stylesheet" href="bg.css">
+  <link rel="stylesheet" href="bgchar.css">
+  <link rel="stylesheet" href="chars.css">
+  <link rel="stylesheet" href="music.css">
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div class="anime-bg" aria-hidden="true">
+    <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00ff41" stop-opacity="0.6"/>
+          <stop offset="60%" stop-color="#00e5ff" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Aura -->
+      <ellipse class="aura" cx="200" cy="300" rx="190" ry="230" fill="url(#auraGrad)"/>
+      <ellipse class="aura aura-2" cx="200" cy="300" rx="150" ry="190" fill="none" stroke="#00ff41" stroke-width="2" opacity="0.6"/>
+      <!-- Aura sparks -->
+      <circle class="aura-particle" cx="90" cy="400" r="3" fill="#00ff41"/>
+      <circle class="aura-particle" cx="310" cy="420" r="2.5" fill="#00e5ff" style="animation-delay:1s"/>
+      <circle class="aura-particle" cx="150" cy="440" r="2" fill="#00ff41" style="animation-delay:2s"/>
+      <!-- Body -->
+      <path d="M120 300 Q200 260 280 300 L300 480 L100 480 Z" fill="#0d2611" stroke="#00ff41" stroke-width="2"/>
+      <!-- Head -->
+      <g class="laugh">
+        <ellipse cx="200" cy="170" rx="85" ry="95" fill="#f5d6b8" stroke="#00ff41" stroke-width="2"/>
+        <!-- Hair -->
+        <path d="M110 160 Q100 60 200 60 Q300 60 290 160 Q270 110 220 105 Q170 120 110 160 Z" fill="#0a0f0a" stroke="#00ff41" stroke-width="2"/>
+        <path d="M180 70 L170 20 L195 65 Z" fill="#0a0f0a"/>
+        <!-- Closed laughing eyes -->
+        <path d="M150 170 Q165 150 180 170" fill="none" stroke="#0a0f0a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M220 170 Q235 150 250 170" fill="none" stroke="#0a0f0a" stroke-width="4" stroke-linecap="round"/>
+        <!-- Blush -->
+        <ellipse cx="145" cy="200" rx="12" ry="7" fill="#ff7a9a" opacity="0.6"/>
+        <ellipse cx="255" cy="200" rx="12" ry="7" fill="#ff7a9a" opacity="0.6"/>
+        <!-- Open laughing mouth -->
+        <path d="M160 215 Q200 275 240 215 Z" fill="#5a0f1f" stroke="#0a0f0a" stroke-width="3"/>
+        <path d="M172 222 Q200 238 228 222 Q200 230 172 222 Z" fill="#ff5c7a"/>
+        <!-- Tears of joy -->
+        <path d="M135 180 Q132 192 138 196 Q144 192 141 180 Z" fill="#00e5ff"/>
+        <path d="M265 180 Q262 192 268 196 Q274 192 271 180 Z" fill="#00e5ff"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Sorcerer (original design) -->
+  <div class="char char-sorcerer" aria-hidden="true">
+    <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="blueAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse class="glow" cx="100" cy="120" rx="95" ry="115" fill="url(#blueAura)"/>
+      <path d="M50 110 Q40 40 100 30 Q160 40 150 110 Q140 80 100 75 Q60 80 50 110 Z" fill="#f2f6ff" stroke="#00e5ff" stroke-width="2"/>
+      <ellipse cx="100" cy="115" rx="50" ry="60" fill="#f5d6b8" stroke="#00e5ff" stroke-width="2"/>
+      <rect x="52" y="104" width="96" height="14" fill="#0a0f0a" stroke="#00e5ff" stroke-width="1.5"/>
+      <path d="M85 150 Q100 160 115 150" fill="none" stroke="#0a0f0a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 180 Q100 195 130 180 L140 240 L60 240 Z" fill="#0d1a2e" stroke="#00e5ff" stroke-width="2"/>
+      <circle class="orb" cx="170" cy="120" r="5" fill="#00e5ff"/>
+    </svg>
+  </div>
+
+  <!-- Strategist (original design) -->
+  <div class="char char-strategist" aria-hidden="true">
+    <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+      <circle class="glow glow-b" cx="100" cy="120" r="100" fill="#ff1744" opacity="0.25"/>
+      <path d="M45 110 Q40 35 100 35 Q160 35 155 110 L150 90 Q100 60 50 90 Z" fill="#0a0a0a" stroke="#ff1744" stroke-width="2"/>
+      <ellipse cx="100" cy="115" rx="48" ry="58" fill="#e8c4a6" stroke="#ff1744" stroke-width="2"/>
+      <path d="M68 112 L92 118" stroke="#0a0a0a" stroke-width="3"/>
+      <path d="M132 112 L108 118" stroke="#0a0a0a" stroke-width="3"/>
+      <path d="M75 150 Q100 175 125 150 L120 158 Q100 168 80 158 Z" fill="#ff1744"/>
+      <path d="M78 152 L122 152" stroke="#fff" stroke-width="1.5"/>
+      <path d="M30 180 Q100 200 170 180 L180 240 L20 240 Z" fill="#111" stroke="#ff1744" stroke-width="2"/>
+      <rect x="128" y="190" width="30" height="36" fill="#1a1a1a" stroke="#ff1744" stroke-width="1.5" transform="rotate(-8 143 208)"/>
+    </svg>
+  </div>
+
+  <!-- Student (original design) -->
+  <div class="char char-student" aria-hidden="true">
+    <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="spotGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#fff7c2" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <polygon class="spot" points="60,0 140,0 190,240 10,240" fill="url(#spotGrad)"/>
+      <path d="M48 110 Q42 40 100 38 Q158 40 152 110 Q140 78 100 74 Q60 78 48 110 Z" fill="#b8bec8" stroke="#e8edf5" stroke-width="2"/>
+      <ellipse cx="100" cy="115" rx="48" ry="58" fill="#f5d6b8" stroke="#e8edf5" stroke-width="2"/>
+      <path d="M72 108 Q82 102 92 108" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M108 108 Q118 102 128 108" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M85 150 Q108 160 124 146" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M62 180 Q100 198 138 180 L150 240 L50 240 Z" fill="#1c2430" stroke="#e8edf5" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <header class="terminal-bar">
+    <span class="dot red"></span>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+    <span class="bar-title">root@portfolio:~$</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="prompt">$ whoami</p>
+      <h1 class="glitch" data-text="JASHUVA">JASHUVA</h1>
+      <p class="typing">&gt; Security enthusiast | Web developer | Problem solver<span class="cursor">_</span></p>
+    </section>
+
+    <section class="panel">
+      <h2><span>[01]</span> ABOUT_ME</h2>
+      <p>
+        My name is Jashuva. My goal is to become a hacker: someone who understands how systems
+        work under the hood, finds their weak points, and builds them back stronger.
+        I love hacking, I love music, and I love watching anime. Music keeps me focused while
+        I code, and anime keeps me inspired.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2><span>[02]</span> SKILLS</h2>
+      <div class="skills">
+        <div class="skill"><span>HTML / CSS</span><div class="bar"><i style="width: 90%"></i></div></div>
+        <div class="skill"><span>JavaScript</span><div class="bar"><i style="width: 80%"></i></div></div>
+        <div class="skill"><span>Python</span><div class="bar"><i style="width: 75%"></i></div></div>
+        <div class="skill"><span>Linux / Shell</span><div class="bar"><i style="width: 70%"></i></div></div>
+        <div class="skill"><span>Networking</span><div class="bar"><i style="width: 65%"></i></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span>[03]</span> PROJECTS</h2>
+      <div class="projects">
+        <article class="card">
+          <h3>Project Alpha</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <div class="tags"><span>Python</span><span>Automation</span></div>
+          <a href="#" class="link">./view_project</a>
+        </article>
+        <article class="card">
+          <h3>Project Beta</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <div class="tags"><span>JavaScript</span><span>Web</span></div>
+          <a href="#" class="link">./view_project</a>
+        </article>
+        <article class="card">
+          <h3>Project Gamma</h3>
+          <p>A short description of what this project does and the problem it solves.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span></div>
+          <a href="#" class="link">./view_project</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span>[04]</span> CONTACT</h2>
+      <p>Open to collaboration and new opportunities. Establish a connection:</p>
+      <ul class="contact">
+        <li>github: <a href="https://github.com/simhadrijashuva" target="_blank" rel="noopener">github.com/simhadrijashuva</a></li>
+        <li>telegram: <a href="https://t.me/Jashuva_015" target="_blank" rel="noopener">t.me/Jashuva_015</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 JASHUVA // all rights reserved // connection secured_</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script src="bg.js"></script>
+  <script src="bg3d.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
